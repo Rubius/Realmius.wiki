@@ -1,0 +1,1 @@
+Clients and server exchange data only for those fields of database entities that have been changed.
