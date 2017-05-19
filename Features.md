@@ -3,6 +3,6 @@
 * [Syncronizing only changed fields](https://github.com/RubiusGroup/Realmius/wiki/Sync-only-changed-fields)
 * [Simple work in offline mode](https://github.com/RubiusGroup/Realmius/wiki/Work-in-offline)
 * Row-Level security
-* .NET projects support
+* [.NET projects support](https://github.com/RubiusGroup/Realmius/wiki/SupportedPlatforms)
 * Use SignalR or pooling communication mechanisms
 * Offline file uploading
