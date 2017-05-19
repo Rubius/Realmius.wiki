@@ -1,7 +1,8 @@
 ### Key features of Realmius:
-* Access to all data on server
+* [Access to all data on server](https://github.com/RubiusGroup/Realmius/wiki/Server)
 * Syncronizing only changed fields
 * [Simple work in offline mode](https://github.com/RubiusGroup/Realmius/wiki/Work-in-offline)
 * Row-Level security
 * .NET projects support
+* Use SignalR or pooling communication mechanisms
 * Offline file uploading
