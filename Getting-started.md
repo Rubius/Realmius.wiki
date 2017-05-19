@@ -1,5 +1,3 @@
-# Getting started
-
 ## Server
 1. Use the NuGet package manager to add a reference to Realmius.Server
 2. Setup Entity Framework, create entities with implementation of IRealmiusObjectServer interface
