@@ -26,7 +26,7 @@ RealmiusServer.SetupShareEverythingSignalRServer(
                 typeof(Message)                     // types you want to be synchronized (you can add as many as you wish)
 );
 </code></pre>
-This example will share all the Messages between all the clients! For setting up advanced authentication and row level security continue to Advanced section.
+This example will share all the Messages between all the clients! For setting up advanced authentication and row level security continue to [Advanced](https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration) section.
 
 ## Client
 1. `Install-Package Realmius`
@@ -53,4 +53,4 @@ SyncServiceFactory.CreateUsingSignalR(
 
 
 You are done!
-For syncing references head over to Advanced section
+For syncing references head over to [Advanced](https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration) section
