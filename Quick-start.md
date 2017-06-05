@@ -29,7 +29,11 @@ RealmiusServer.SetupShareEverythingSignalRServer(
 This example will share all the Messages between all the clients! For setting up advanced authentication and row level security continue to [Advanced](https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration) section.
 
 ## Client
-1. `Install-Package Realmius`
+1.
+```
+Install-Package Realm.Database
+Install-Package Realmius
+```
 2. All your syncable Realm entities should implement ``IRealmiusObjectClient`` and have a class name exactly matching classname on the server:
 <pre><code>    public class Message : RealmObject, IRealmiusObjectClient
     {
