@@ -36,34 +36,41 @@ public override object AuthenticateUser(IRequest request)
 	return null;
 }
 </pre></code>
+
 3. ``public abstract IList<string> GetTagsForUser(object user, ChangeTrackingDbContext db);``
 Realmius uses Tag-based security. I.e. each object stored in the database has ``Tags`` associated with it (see ``GetTagsForObject`` below). Each user has ``Tags`` the user has access to. If user has access to at least one object's tag, the access to that object is granted and it will be synced to the client. If no tags match between the user and the server, then the object won't be synced.
 
 Return the tags the user has access to from this method. The method is called once, soon after the user is connected.
 By convention, we use tag "all" for objects that are accessible to all authorized users.
 
-```public override IList<string> GetTagsForUser(object user, ChangeTrackingDbContext db)
+```
+public override IList<string> GetTagsForUser(object user, ChangeTrackingDbContext db)
 {
 	return new[] { "all" };
-}```
+}
+```
 
 4. ``public abstract IList<string> GetTagsForObject(ChangeTrackingDbContext db, IRealmiusObjectServer obj)``
 
 Whenever an object is updated, this function is called to get the list of ``Tags`` associated with object. To understand how Tag-based security works please read the comment for GetTagsForUser function.
-```public override IList<string> GetTagsForObject(ChangeTrackingDbContext db, IRealmiusObjectServer obj)
+```
+public override IList<string> GetTagsForObject(ChangeTrackingDbContext db, IRealmiusObjectServer obj)
 {
 	return new[] { "all" };
-}```
+}
+```
 
 5. ``public abstract bool CheckAndProcess(CheckAndProcessArgs<TUser> args);``
 This function determines, whether the user is allowed to make changes to the database.
 That is, every time the object is uploaded from the client, it's going through the CheckAndProcess function and it's your responsibility to say, whether the update is allowed or not. You have ``args.User``, ``args.OriginalDbEntity`` (entity as it is in database before user's changes are applied), ``args.Entity`` (entity with user's changes applied) to base your decision on.
 Return ``true`` if the changes are allowed; ``false`` otherwise.
 
-```public override bool CheckAndProcess(CheckAndProcessArgs<object> args)
+```
+public override bool CheckAndProcess(CheckAndProcessArgs<object> args)
 {
 	if (args.User == "John")
 		return false;
 
 	return true;
-}```
+}
+```
