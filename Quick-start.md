@@ -30,7 +30,7 @@ This example will share all the Messages between all the clients! For setting up
 
 ## Client
 1. `Install-Package Realmius`
-2. All your syncable EF-entities should implement ``IRealmiusObjectClient`` and have a class name exactly matching classname on the server:
+2. All your syncable Realm entities should implement ``IRealmiusObjectClient`` and have a class name exactly matching classname on the server:
 <pre><code>    public class Message : RealmObject, IRealmiusObjectClient
     {
         public string Id { get; set; }
