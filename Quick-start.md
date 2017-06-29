@@ -20,7 +20,7 @@ In order to use Realmius you need to set up [Realm](http://realm.io) on the clie
 4. Initialize the synchronization process from the ``Configure`` method of OWIN ``Startup`` class of your web application (if there's no Startup class go ahead and ``Add New Item`` -> ``Owin Startup`` [details](https://docs.microsoft.com/en-us/aspnet/aspnet/overview/owin-and-katana/owin-startup-class-detection))
 <pre><code>
 RealmiusServer.SetupShareEverythingSignalRServer(
-                "/Realmius",                        // URL the client will connect to
+                "/Realmius",                        // URL Realmius server will be run on (also URL the client will connect to)
                 app,                                // this is ASP.Net's IAppBuilder
                 () => new MyDbContext(),            // factory-method which will create your DbContext
                 typeof(Message)                     // types you want to be synchronized (you can add as many as you wish)
@@ -29,7 +29,7 @@ RealmiusServer.SetupShareEverythingSignalRServer(
 This example will share all the Messages between all the clients! For setting up advanced authentication and row level security continue to [Advanced](https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration) section.
 
 ## Client
-1. `Install-Package Realmius` (if it's not Xamarin project make sure you target at least .NET 4.6.1)
+1. `Install-Package Realmius` (if it's a PCL, make sure it's Profile 111/76. if it's not Xamarin project make sure it's at least .NET 4.6.1)
 2. All your syncable Realm entities should implement ``IRealmiusObjectClient`` and have a class name exactly matching classname on the server:
 <pre><code>    public class Message : RealmObject, IRealmiusObjectClient
     {
