@@ -16,9 +16,9 @@ the list of types to be synced. That's what you previously passed to the SetupSh
 
 2. ``public abstract object AuthenticateUser(IRequest request); ``
 this is where user authentication happen. 
-IRequest is a SignalR object, which has request.QueryString property. 
+IRequest is a SignalR object, which has ``request.QueryString`` property. 
 You should pass user-related information inside the query string from the client 
-(e.g. SyncServiceFactory.CreateUsingSignalR(Realm.CreateInstance, new Uri("http://localhost/Realmius?userLogin=John&pass=123"),...)) 
+(e.g. ``SyncServiceFactory.CreateUsingSignalR(Realm.CreateInstance, new Uri("http://localhost/Realmius?userLogin=John&pass=123"),...)``) 
 use that information to authenticate the user on the server-side. Note, that passing login and password directly is not recommended (pass some key/hash instead) :).
 
 If user is authenticated, return any object that identifies it (could be a string with username). This object will be passed back to you later in CheckAndProcess and GetTagsForUser
