@@ -21,7 +21,7 @@ You should pass user-related information inside the query string from the client
 (e.g. ``SyncServiceFactory.CreateUsingSignalR(Realm.CreateInstance, new Uri("http://localhost/Realmius?userLogin=John&pass=123"),...)``) 
 use that information to authenticate the user on the server-side. Note, that passing login and password directly is not recommended (pass some key/hash instead) :).
 
-If user is authenticated, return any object that identifies it (could be a string with username). This object will be passed back to you later in CheckAndProcess and GetTagsForUser
+If user is authenticated, return any object that identifies him (could be a string with username). This object will be passed back to ``CheckAndProcess`` and ``GetTagsForUser`` (see below)
 
 If the user is not authenticated return null or throw an exception.
 <pre><code>
