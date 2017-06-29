@@ -17,7 +17,7 @@ In order to use Realmius you need to set up [Realm](http://realm.io) on the clie
 
     }</code></pre>
 
-4. Initialize the synchronization process (preferably from a ``Startup`` class of your web application):
+4. Initialize the synchronization process from the ``Configure`` method of OWIN ``Startup`` class of your web application (if there's no Startup class go ahead and ``Add New Item`` -> ``Owin Startup`` [details](https://docs.microsoft.com/en-us/aspnet/aspnet/overview/owin-and-katana/owin-startup-class-detection))
 <pre><code>
 RealmiusServer.SetupShareEverythingSignalRServer(
                 "/Realmius",                        // URL the client will connect to
