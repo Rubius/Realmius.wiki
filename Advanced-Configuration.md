@@ -7,7 +7,7 @@ public static void SetupSignalRServer<T>(
 
 </code></pre>
 
-You could notice third parameter of ``IRealmiusServerConfiguration<T>``, this is where all the custom configuration should go. Start by inheriting from ``RealmiusServerConfiguration`` and see what you have to override:
+You could notice third parameter of ``IRealmiusServerConfiguration<T>``, this is where all the custom configuration should go (generic parameter ``<T>`` goes for the type of your User class). You could implement the interface yourself, or start by inheriting from ``RealmiusConfigurationBase`` and see what you have to override:
 
 1. ``public abstract IList<Type> TypesToSync { get; }``
 the list of types to be synced. That's what you previously passed to the SetupShareEverythingSignalRServer as last parameter.
@@ -18,7 +18,7 @@ the list of types to be synced. That's what you previously passed to the SetupSh
 this is where user authentication happen. 
 IRequest is a SignalR object, which has ``request.QueryString`` property. 
 You should pass user-related information inside the query string from the client 
-(e.g. ``SyncServiceFactory.CreateUsingSignalR(Realm.CreateInstance, new Uri("http://localhost/Realmius?userLogin=John&pass=123"),...)``) 
+(e.g. ``SyncServiceFactory.CreateUsingSignalR(Realm.CreateInstance, new Uri("http://localhost/Realmius?userLogin=John&userPass=123"),...)``) 
 use that information to authenticate the user on the server-side. Note, that passing login and password directly is not recommended (pass some key/hash instead) :).
 
 If user is authenticated, return any object that identifies him (could be a string with username). This object will be passed back to ``CheckAndProcess`` and ``GetTagsForUser`` (see below)
@@ -27,10 +27,10 @@ If the user is not authenticated return null or throw an exception.
 <pre><code>
 public override object AuthenticateUser(IRequest request)
 {
-	var userName = request.QueryString["name"];
-	var password = request.QueryString["password"];
+	var login = request.QueryString["userLogin"];
+	var password = request.QueryString["userPass"];
 
-	if (userName == "John" && password == "123")
+	if (login == "John" && password == "123")
 		return "John";
 
 	return null;
@@ -69,7 +69,7 @@ Return ``true`` if the changes are allowed; ``false`` otherwise.
 public override bool CheckAndProcess(CheckAndProcessArgs<object> args)
 {
 	if (args.User == "John")
-		return false;
+	    return false;
 
 	return true;
 }
