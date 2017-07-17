@@ -74,3 +74,5 @@ public override bool CheckAndProcess(CheckAndProcessArgs<object> args)
 	return true;
 }
 ```
+6. ```public override ILogger Logger { get; set; };```
+This property allows to use <a href="https://github.com/RubiusGroup/Realmius/wiki/Logging">custom logging</a> in your application. 
