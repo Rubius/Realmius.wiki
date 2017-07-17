@@ -1,4 +1,4 @@
-You can operate your realm database by setting sync service configuration:
+You can configure your app to work with a database with a specific name. If DB does not exist - it will be created.
 <pre><code>
 string realmPath = CurrentUser.Name;
 RealmiusSyncService.RealmiusDbPath = realmPath + "_sync";
@@ -32,7 +32,7 @@ private static RealmConfiguration RealmConfiguration
                             : null)),
                 TypesToSync);
 </code></pre>
-Disposing of sync service and deleting database:
+Disposing of sync service and deleting of current database:
 <pre><code>
     syncService.Dispose();
     syncService.DeleteDatabase();
