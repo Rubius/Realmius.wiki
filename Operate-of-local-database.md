@@ -25,7 +25,7 @@ private static RealmConfiguration RealmConfiguration
             return instance;
         }
 
-IRealmiusSyncService syncService = SyncServiceFactory.CreateUsingSignalR(
+        IRealmiusSyncService syncService = SyncServiceFactory.CreateUsingSignalR(
                 GetRealm,
                 new Uri(hostUrl + "/Realmius" + (needAuthorisation
                             ? "?userLogin=" + CurrentUser.Name + "&pass=" + CurrentUser.Password
@@ -34,7 +34,7 @@ IRealmiusSyncService syncService = SyncServiceFactory.CreateUsingSignalR(
 </code></pre>
 Disposing of sync service and deleting database:
 <pre><code>
-syncService.Dispose();
-syncService.DeleteDatabase();
+    syncService.Dispose();
+    syncService.DeleteDatabase();
 </code></pre>
 After disposing (or deleting) you can reinitialize database (may be with different name) by creating new sync service as shown above
