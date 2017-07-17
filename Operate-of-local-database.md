@@ -32,7 +32,7 @@ IRealmiusSyncService syncService = SyncServiceFactory.CreateUsingSignalR(
                             : null)),
                 TypesToSync);
 </code></pre>
-Now you can dispose or delete your database:
+Disposing of sync service and deleting database:
 <pre><code>
 syncService.Dispose();
 syncService.DeleteDatabase();
