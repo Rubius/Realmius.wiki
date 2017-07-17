@@ -12,7 +12,7 @@ Setting the logger on client side:
 <pre><code>
     syncService.Logger = new Logger();
 </pre></code>
-On server side the logger class must implement the ``Realmius.Server.Infrastructure.ILogger`` interface, which looks the same as ``Realmius.ILogger`` above. Setting the logger implements in configuration of server by overriding the ``RealmiusConfigurationBase<T>.Logger`` property.
+On server side the logger class must implement the ``Realmius.Server.Infrastructure.ILogger`` interface, which looks the same as ``Realmius.ILogger`` above. Setting the logger implements in <a href="https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration">advanced server configuration</a> by overriding the ``RealmiusConfigurationBase<T>.Logger`` property.
 <pre><code>
     public class RealmiusServerAuthConfiguration : RealmiusConfigurationBase&lt;User&gt;
     {
