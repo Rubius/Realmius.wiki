@@ -37,4 +37,4 @@ Now you can dispose or delete your database:
 syncService.Dispose();
 syncService.DeleteDatabase();
 </code></pre>
-After disposing (or deleting) you can reinitialize database (may be with different name) by creating new sync service as showed above
+After disposing (or deleting) you can reinitialize database (may be with different name) by creating new sync service as shown above
