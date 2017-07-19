@@ -1,1 +1,1 @@
-tst
+[Quick start](https://github.com/RubiusGroup/Realmius/wiki/Quick-start)
