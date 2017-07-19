@@ -37,6 +37,7 @@ public override object AuthenticateUser(IRequest request)
 }
 </pre></code>
 
+# Security
 3. ``public abstract IList<string> GetTagsForUser(object user, ChangeTrackingDbContext db);``
 Realmius uses Tag-based security. I.e. each object stored in the database has ``Tags`` associated with it (see ``GetTagsForObject`` below). Each user has ``Tags`` the user has access to. If user has access to at least one object's tag, the access to that object is granted and it will be synced to the client. If no tags match between the user and the server, then the object won't be synced.
 
@@ -74,5 +75,6 @@ public override bool CheckAndProcess(CheckAndProcessArgs<object> args)
 	return true;
 }
 ```
+# Misc
 6. ```public override ILogger Logger { get; set; };```
 This property allows to use <a href="https://github.com/RubiusGroup/Realmius/wiki/Logging">custom logging</a> in your application. 
