@@ -8,9 +8,9 @@ You can logging with ``Realmius`` by implement ``Realmius.ILogger`` interface an
         void Debug(string text);
     }
 </pre></code>
-Setting the logger on client side:
+To see what's being logged, you could plug in our own ConsoleLogger (you will see logs in Output window during debug):
 <pre><code>
-    syncService.Logger = new Logger();
+    syncService.Logger = new ConsoleLogger();
 </pre></code>
 On server side the logger class must implement the ``Realmius.Server.Infrastructure.ILogger`` interface, which looks the same as ``Realmius.ILogger`` above. Setting the logger implements in <a href="https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration">advanced server configuration</a> by overriding the ``RealmiusConfigurationBase<T>.Logger`` property.
 <pre><code>
