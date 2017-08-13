@@ -26,7 +26,9 @@ RealmiusServer.SetupShareEverythingSignalRServer(
                 typeof(Message)                     // types you want to be synchronized (you can add as many as you wish)
 );
 </code></pre>
-This example will share all the Messages between all the clients! For setting up advanced authentication and row level security continue to [Advanced](https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration) section.
+Now just create new `Message` objects and `Save` them via EntityFramework as you usually do. They will be automatically synced to the clients as they connect.
+
+The example will share all the Messages between all the clients! For setting up advanced authentication and row level security continue to [Advanced](https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration) section.
 
 ## Client
 1. `Install-Package Realmius` (if it's a PCL, make sure it's Profile 111/76. if it's not Xamarin project make sure it's at least .NET 4.6.1)
@@ -53,4 +55,16 @@ SyncServiceFactory.CreateUsingSignalR(
 
 
 You are done!
+
+Now you can query objects, that were added from the server, or add objects to your realm and they will be synced to the server automatically!
+
+Note: to remove objects you have to call Realmius method manually (since Realm doesn't provide any meaningfull change-notification for removed objects)
+
+```
+    realm.Write(() =>
+                {
+                     realm.RemoveAndSync(obj); //RemoveAndSync instead of realm.Remove(obj);
+                });
+```
+
 For syncing references head over to [Advanced](https://github.com/RubiusGroup/Realmius/wiki/Advanced-Configuration) section
